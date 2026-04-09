@@ -1,0 +1,100 @@
+.card {
+  background: white;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s;
+  border: 1px solid transparent;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-xl);
+  transform: translateY(-8px);
+  border-color: rgba(201, 162, 39, 0.2);
+}
+
+.imageWrapper {
+  position: relative;
+  height: 15rem;
+  overflow: hidden;
+  background: var(--color-cream);
+}
+
+@media (min-width: 640px) {
+  .imageWrapper {
+    height: 16rem;
+  }
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.card:hover .image {
+  transform: scale(1.1);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(92, 58, 33, 0.2),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.card:hover .overlay {
+  opacity: 1;
+}
+
+.content {
+  padding: var(--spacing-lg);
+}
+
+@media (min-width: 640px) {
+  .content {
+    padding: 1.75rem;
+  }
+}
+
+.title {
+  font-size: 1.125rem;
+  font-weight: bold;
+  color: var(--color-brown-dark);
+  margin-bottom: 0.5rem;
+  transition: color 0.3s;
+}
+
+.card:hover .title {
+  color: var(--color-gold);
+}
+
+.feature {
+  color: var(--color-gray-600);
+  font-size: 0.875rem;
+  margin-bottom: 1.25rem;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  background: var(--color-brown-dark);
+  color: white;
+  font-weight: 600;
+  padding: 0.875rem;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  transition: all 0.3s;
+}
+
+.button:hover {
+  background: var(--color-gold);
+  box-shadow: var(--shadow-md);
+}

@@ -1,65 +1,156 @@
+import Hero from "@/components/Hero";
+import CategoryCard from "@/components/CategoryCard";
+import WhyChooseUs from "@/components/WhyChooseUs";
 import Image from "next/image";
+import styles from "./page.module.css";
+
+const categories = [
+  {
+    title: "Commercial Plywood",
+    description:
+      "Versatile MR-grade plywood for furniture, partitions, and general interior applications.",
+    image: "/images/commercial-plywood.png",
+  },
+  {
+    title: "Waterproof Plywood",
+    description:
+      "High-grade BWR and marine plywood for long-lasting moisture resistance. Perfect for kitchens and bathrooms.",
+    image: "/images/waterproof-plywood.png",
+  },
+  {
+    title: "Flush Door",
+    description:
+      "Smooth surface flush doors perfect for modern interiors. Available in various finishes and sizes.",
+    image: "/images/flush.jpg",
+  },
+  {
+    title: "Membrane Door",
+    description:
+      "Elegant membrane-finish doors with decorative panels, available in a wide range of designs.",
+    image: "/images/membrane.jpg",
+  },
+  {
+    title: "UV Door",
+    description:
+      "High-gloss UV finish doors with superior durability and scratch resistance. Perfect for modern homes.",
+    image: "/images/uv.jpg",
+  },
+  {
+    title: "Bedding Door",
+    description:
+      "Specialized doors designed for bedroom applications with sound insulation and privacy features.",
+    image: "/images/bedding.jpg",
+  },
+  {
+    title: "WPC Door",
+    description:
+      "Wood-plastic composite doors combining natural aesthetics with weather-proof durability.",
+    image: "/images/wpc-door.png",
+  },
+  {
+    title: "PVC Door",
+    description:
+      "Durable, waterproof PVC doors ideal for bathrooms, kitchens, and commercial spaces.",
+    image: "/images/pvc-door.png",
+  },
+  {
+    title: "Hardware",
+    description:
+      "Complete range of door hardware including hinges, handles, locks, and accessories for all door types.",
+    image: "/images/hardware.jpg",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <Hero />
+
+      {/* Product Categories */}
+      <section id="products" className={`${styles.section} ${styles.sectionCream}`}>
+        <div className={styles.container}>
+          <div className={styles.header}>
+            <span className={styles.label}>Our Range</span>
+            <h2 className={styles.title}>Product Categories</h2>
+            <p className={styles.description}>
+              Browse our wide range of premium plywood and doors for every need.
+            </p>
+          </div>
+          <div className={styles.grid}>
+            {categories.map((cat) => (
+              <CategoryCard
+                key={cat.title}
+                title={cat.title}
+                description={cat.description}
+                image={cat.image}
+              />
+            ))}
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* About */}
+      <section id="about" className={`${styles.section} ${styles.sectionWhite}`}>
+        <div className={styles.container}>
+          <div className={styles.aboutGrid}>
+            <div className={styles.imageWrapper}>
+              <Image
+                src="/images/commercial-plywood.png"
+                alt="Eswar Traders Shop"
+                fill
+                className={styles.image}
+              />
+              <div className={styles.imageGradient} />
+            </div>
+
+            <div className={styles.aboutContent}>
+              <span className={styles.label}>About Us</span>
+              <h2 className={styles.title}>About Eswar Traders</h2>
+              <p className={styles.aboutText}>
+                Eswar Traders is a trusted supplier of plywood, doors, and hardware serving
+                contractors, builders, and interior designers with quality
+                materials and competitive pricing.
+              </p>
+              <p className={styles.aboutTextSecondary}>
+                Located in the heart of Chennai, we provide a comprehensive
+                range of construction materials including all types of plywood (Commercial, Waterproof), 
+                complete door solutions (Flush, Membrane, UV, Bedding, WPC, PVC doors), 
+                WPC frames, and all necessary hardware. Our commitment to quality and 
+                customer satisfaction has made us a preferred partner for projects of all scales.
+              </p>
+
+              <div className={styles.highlights}>
+                {[
+                  "ISI Certified Products",
+                  "Expert Guidance",
+                  "Competitive Pricing",
+                  "Pan-Chennai Delivery",
+                ].map((item) => (
+                  <div key={item} className={styles.highlight}>
+                    <div className={styles.checkIcon}>
+                      <svg
+                        width="14"
+                        height="14"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="3"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M20 6L9 17l-5-5" />
+                      </svg>
+                    </div>
+                    <span className={styles.highlightText}>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <WhyChooseUs />
+    </>
   );
 }
