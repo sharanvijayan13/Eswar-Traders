@@ -163,11 +163,13 @@
   justify-content: center;
   align-items: center;
   margin-bottom: var(--spacing-3xl);
+  width: 100%;
 }
 
 @media (min-width: 640px) {
   .buttons {
     flex-direction: row;
+    gap: var(--spacing-lg);
   }
 }
 
@@ -179,11 +181,13 @@
   background: var(--color-gold);
   color: white;
   font-weight: 600;
-  padding: 0.875rem 1.75rem;
+  padding: 1rem 2rem;
   border-radius: var(--radius-full);
   font-size: 0.9rem;
   transition: all 0.3s;
   box-shadow: var(--shadow-lg);
+  min-width: 200px;
+  text-align: center;
 }
 
 .primaryButton:hover {
@@ -201,10 +205,12 @@
   color: white;
   border: 1px solid rgba(255, 255, 255, 0.3);
   font-weight: 600;
-  padding: 0.875rem 1.75rem;
+  padding: 1rem 2rem;
   border-radius: var(--radius-full);
   font-size: 0.9rem;
   transition: all 0.3s;
+  min-width: 200px;
+  text-align: center;
 }
 
 .secondaryButton:hover {

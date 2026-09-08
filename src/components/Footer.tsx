@@ -28,9 +28,6 @@ export default function Footer() {
           {/* Brand */}
           <div className={styles.brand}>
             <div className={styles.logo}>
-              <div className={styles.logoIcon}>
-                <span>E</span>
-              </div>
               <div className={styles.logoText}>
                 <span className={styles.logoTitle}>Eswar Traders</span>
                 <span className={styles.logoSubtitle}>Plywood &amp; Doors</span>

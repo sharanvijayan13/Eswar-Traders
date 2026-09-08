@@ -30,9 +30,6 @@ export default function Navbar() {
         <div className={styles.navContent}>
           {/* Logo */}
           <Link href="#home" className={styles.logo} aria-label="Eswar Traders Home">
-            <div className={styles.logoIcon}>
-              <span>E</span>
-            </div>
             <div className={styles.logoText}>
               <span className={styles.logoTitle}>Eswar Traders</span>
               <span className={styles.logoSubtitle}>Plywood &amp; Doors</span>
